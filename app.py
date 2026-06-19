@@ -8,12 +8,20 @@ app = Flask(__name__)
 app.secret_key = "disease_prediction"
 
 
-# Load model
-model = pickle.load(open("disease_model.pkl", "rb"))
+import os
 
 
-# Load symptoms list
-symptoms = pickle.load(open("symptoms.pkl", "rb"))
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+
+model = pickle.load(
+    open(os.path.join(BASE_DIR,"disease_model.pkl"),"rb")
+)
+
+
+symptoms = pickle.load(
+    open(os.path.join(BASE_DIR,"symptoms.pkl"),"rb")
+)
 
 
 
